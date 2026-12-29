@@ -1,0 +1,1571 @@
+<!DOCTYPE html>
+<html lang="pl" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Find My Coach — Trenerzy Personalni w Warszawie</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #070A0F;
+      --bg-grid: rgba(255, 90, 54, 0.045);
+      --surface: #0F141D;
+      --surface-2: #171E2A;
+      --surface-hover: #1E2838;
+      --border: rgba(255, 255, 255, 0.09);
+      --border-accent: rgba(255, 90, 54, 0.35);
+      --text: #F5F7FA;
+      --text-muted: #94A3B8;
+      --accent: #FF5A36;
+      --accent-hover: #FF7152;
+      --accent-soft: rgba(255, 90, 54, 0.16);
+      --success: #22C55E;
+      --warning: #F59E0B;
+      --info: #38BDF8;
+      --shadow: 0 22px 55px rgba(0, 0, 0, 0.55);
+      --glow: 0 0 28px rgba(255, 90, 54, 0.22);
+      --radius: 18px;
+    }
+
+    html[data-theme="light"], body[data-theme="light"] {
+      --bg: #F2F5F9;
+      --bg-grid: rgba(15, 23, 42, 0.04);
+      --surface: #FFFFFF;
+      --surface-2: #EDF1F7;
+      --surface-hover: #E2E8F0;
+      --border: rgba(15, 23, 42, 0.11);
+      --border-accent: rgba(255, 90, 54, 0.4);
+      --text: #0F172A;
+      --text-muted: #475569;
+      --accent: #FF5A36;
+      --accent-hover: #E54825;
+      --accent-soft: rgba(255, 90, 54, 0.12);
+      --shadow: 0 14px 36px rgba(15, 23, 42, 0.09);
+      --glow: 0 8px 24px rgba(255, 90, 54, 0.16);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 12% 0%, rgba(255, 90, 54, 0.12), transparent 38%),
+        radial-gradient(circle at 88% 8%, rgba(56, 189, 248, 0.08), transparent 35%),
+        linear-gradient(to right, var(--bg-grid) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--bg-grid) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 28px 28px, 28px 28px;
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.5;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .display { font-family: 'Barlow Condensed', sans-serif; letter-spacing: 0.025em; text-transform: uppercase; }
+    .container { max-width: 1260px; margin: 0 auto; padding: 0 16px; }
+    .hidden { display: none !important; }
+
+    /* HEADER */
+    .header {
+      position: sticky; top: 0; z-index: 40;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 4px 20px rgba(0,0,0,0.18);
+    }
+    .header-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; padding: 12px 0; flex-wrap: wrap;
+    }
+    .brand {
+      display: flex; align-items: center; gap: 10px;
+      font-weight: 800; font-size: 26px; color: var(--text);
+      text-decoration: none; cursor: pointer;
+    }
+    .brand-icon {
+      width: 40px; height: 40px; border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent), #FF8A65);
+      display: grid; place-items: center; color: #fff;
+      box-shadow: 0 8px 22px rgba(255, 90, 54, 0.38);
+    }
+    .header-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    .theme-switch {
+      display: inline-flex; align-items: center;
+      background: var(--surface-2); border: 1px solid var(--border);
+      border-radius: 999px; padding: 3px;
+    }
+    .theme-btn {
+      border: none; background: transparent; color: var(--text-muted);
+      padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 700;
+      cursor: pointer; transition: 0.2s;
+    }
+    .theme-btn.active { background: var(--accent); color: #fff; box-shadow: 0 4px 12px rgba(255, 90, 54, 0.35); }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      padding: 9px 15px; border-radius: 11px; border: 1px solid var(--border);
+      background: var(--surface-2); color: var(--text);
+      font-size: 13px; font-weight: 600; cursor: pointer; transition: 0.2s;
+      white-space: nowrap;
+    }
+    .btn:hover { background: var(--surface-hover); border-color: var(--border-accent); }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), #FF7152);
+      border-color: transparent; color: #fff;
+      box-shadow: 0 8px 22px rgba(255, 90, 54, 0.32);
+    }
+    .btn-primary:hover { transform: translateY(-1px); filter: brightness(1.05); }
+    .btn-sm { padding: 7px 12px; font-size: 12px; border-radius: 9px; }
+    .btn-block { width: 100%; }
+
+    .badge-count {
+      background: var(--accent); color: #fff; border-radius: 999px;
+      padding: 1px 7px; font-size: 11px; font-weight: 700;
+    }
+
+    /* HERO HUD */
+    .hero { padding: 28px 0 18px; }
+    .hero-card {
+      background: linear-gradient(145deg, var(--surface) 0%, var(--surface-2) 100%);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--accent);
+      border-radius: 24px;
+      padding: 28px; box-shadow: var(--shadow), var(--glow);
+      position: relative; overflow: hidden;
+    }
+    .hero-card::after {
+      content: ""; position: absolute; right: -70px; top: -70px;
+      width: 280px; height: 280px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 90, 54, 0.25), transparent 70%);
+      pointer-events: none;
+    }
+    .hero-eyebrow {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: var(--accent-soft); color: var(--accent);
+      border: 1px solid var(--border-accent);
+      padding: 5px 13px; border-radius: 999px; font-size: 11px; font-weight: 800;
+      margin-bottom: 14px; text-transform: uppercase; letter-spacing: 0.06em;
+    }
+    .hero h1 { font-size: clamp(34px, 5.2vw, 56px); line-height: 0.96; margin-bottom: 12px; font-weight: 800; }
+    .hero h1 span { color: var(--accent); }
+    .hero p { color: var(--text-muted); max-width: 660px; font-size: 15px; margin-bottom: 20px; }
+
+    .hud-stats {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: 12px; margin-top: 18px;
+    }
+    .hud-stat {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: 14px; padding: 13px 15px;
+    }
+    .hud-stat-val { font-size: 28px; font-weight: 800; color: var(--text); line-height: 1.05; }
+    .hud-stat-val span { color: var(--accent); }
+    .hud-stat-lbl { font-size: 11px; color: var(--text-muted); margin-top: 3px; text-transform: uppercase; letter-spacing: 0.04em; font-weight: 600; }
+
+    .quick-goals { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+    .goal-pill {
+      padding: 7px 14px; border-radius: 999px; font-size: 12px; font-weight: 600;
+      background: var(--surface); border: 1px solid var(--border); color: var(--text);
+      cursor: pointer; transition: 0.2s;
+    }
+    .goal-pill:hover, .goal-pill.active {
+      background: var(--accent); border-color: var(--accent); color: #fff;
+      box-shadow: 0 6px 16px rgba(255, 90, 54, 0.28);
+    }
+
+    /* FILTERS & TOOLBAR */
+    .filters-panel {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 18px; margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+    .filters-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 12px;
+    }
+    .field label {
+      display: block; font-size: 11px; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.05em; color: var(--text-muted); margin-bottom: 5px;
+    }
+    .field select, .field input, .field textarea {
+      width: 100%; padding: 10px 12px; border-radius: 10px;
+      border: 1px solid var(--border); background: var(--surface-2);
+      color: var(--text); font-size: 13px; font-family: inherit;
+    }
+    .field select:focus, .field input:focus, .field textarea:focus {
+      outline: none; border-color: var(--accent);
+    }
+    .field textarea { resize: vertical; min-height: 82px; }
+
+    .toolbar {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; flex-wrap: wrap; margin-bottom: 16px;
+    }
+    .view-toggle {
+      display: inline-flex; background: var(--surface); border: 1px solid var(--border);
+      border-radius: 12px; padding: 3px;
+    }
+    .view-btn {
+      border: none; background: transparent; color: var(--text-muted);
+      padding: 8px 15px; border-radius: 9px; font-size: 13px; font-weight: 700; cursor: pointer; transition: 0.2s;
+    }
+    .view-btn.active { background: var(--accent); color: #fff; box-shadow: 0 4px 14px rgba(255, 90, 54, 0.3); }
+    .results-meta { font-size: 13px; color: var(--text-muted); font-weight: 600; }
+
+    /* CARDS GRID & LIST (ATHLETE CARD HUD) */
+    .cards-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px;
+    }
+    .cards-list { display: flex; flex-direction: column; gap: 14px; }
+    .coach-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-top: 2px solid transparent;
+      border-radius: var(--radius); overflow: hidden;
+      display: flex; flex-direction: column; box-shadow: var(--shadow);
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+    .coach-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--border-accent);
+      border-top-color: var(--accent);
+      box-shadow: var(--shadow), var(--glow);
+    }
+    .cards-list .coach-card { flex-direction: row; }
+    .coach-media {
+      position: relative; height: 220px; background: var(--surface-2); overflow: hidden; flex-shrink: 0;
+    }
+    .cards-list .coach-media { width: 230px; height: auto; min-height: 200px; }
+    .coach-media img, .coach-media svg { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.35s ease; }
+    .coach-card:hover .coach-media img { transform: scale(1.04); }
+    .card-badges {
+      position: absolute; top: 10px; left: 10px; right: 10px;
+      display: flex; justify-content: space-between; align-items: flex-start; gap: 6px;
+    }
+    .chip {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 4px 10px; border-radius: 999px; font-size: 10px; font-weight: 800; letter-spacing: 0.04em;
+      background: rgba(7, 10, 15, 0.8); color: #fff; border: 1px solid rgba(255,255,255,0.12);
+    }
+    .chip-pro { background: linear-gradient(135deg, #F59E0B, #EA580C); color: #fff; border: none; }
+    .chip-boost { background: #38BDF8; color: #070A0F; border: none; }
+    .chip-verified { background: rgba(34, 197, 94, 0.92); color: #fff; border: none; }
+    .card-body { padding: 16px; display: flex; flex-direction: column; gap: 11px; flex: 1; }
+    .card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .card-name { font-size: 23px; font-weight: 800; line-height: 1.02; }
+    .card-sub { font-size: 12px; color: var(--text-muted); margin-top: 3px; }
+    .card-price { font-size: 22px; font-weight: 800; color: var(--accent); text-align: right; line-height: 1; }
+    .card-price small { display: block; font-size: 10px; color: var(--text-muted); font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; }
+    .hud-row {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
+      background: var(--surface-2); border: 1px solid var(--border);
+      border-radius: 11px; padding: 9px; text-align: center;
+    }
+    .hud-row strong { display: block; font-size: 14px; font-weight: 800; }
+    .hud-row span { font-size: 10px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tag {
+      font-size: 11px; font-weight: 600; padding: 4px 9px; border-radius: 7px;
+      background: var(--surface-2); color: var(--text-muted); border: 1px solid var(--border);
+    }
+    .card-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: auto; }
+    .card-actions-top { display: flex; gap: 8px; }
+
+    /* SWIPE */
+    .swipe-wrap { max-width: 450px; margin: 0 auto 30px; }
+    .swipe-progress { font-size: 12px; font-weight: 700; color: var(--text-muted); text-align: center; margin-bottom: 10px; text-transform: uppercase; letter-spacing: 0.05em; }
+    .swipe-card {
+      background: var(--surface); border: 1px solid var(--border-accent);
+      border-radius: 24px; overflow: hidden; box-shadow: var(--shadow), var(--glow);
+      user-select: none; touch-action: pan-y; transition: transform 0.25s ease;
+    }
+    .swipe-media { position: relative; height: 340px; background: var(--surface-2); }
+    .swipe-media img, .swipe-media svg { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .swipe-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(180deg, transparent 32%, rgba(7, 10, 15, 0.92) 100%);
+      display: flex; flex-direction: column; justify-content: flex-end; padding: 20px; color: #fff;
+    }
+    .swipe-overlay h2 { font-size: 36px; line-height: 0.98; }
+    .swipe-overlay p { font-size: 13px; color: rgba(255,255,255,0.88); margin-top: 5px; }
+    .swipe-info { padding: 16px 18px; display: flex; flex-direction: column; gap: 12px; }
+    .swipe-controls {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 14px;
+    }
+
+    /* DEDICATED PROFILE VIEW */
+    .profile-view { padding: 20px 0 40px; }
+    .profile-hero {
+      background: var(--surface); border: 1px solid var(--border);
+      border-top: 3px solid var(--accent);
+      border-radius: 24px; overflow: hidden; box-shadow: var(--shadow);
+      display: grid; grid-template-columns: 330px 1fr; gap: 0; margin-top: 14px;
+    }
+    .profile-hero-media { background: var(--surface-2); min-height: 310px; }
+    .profile-hero-media img, .profile-hero-media svg { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .profile-hero-info { padding: 26px; display: flex; flex-direction: column; gap: 12px; }
+    .profile-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin: 18px 0; }
+    .profile-tab {
+      padding: 10px 18px; border-radius: 11px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--text-muted); font-weight: 700; cursor: pointer; transition: 0.2s;
+    }
+    .profile-tab.active { background: var(--accent); border-color: var(--accent); color: #fff; box-shadow: 0 6px 16px rgba(255, 90, 54, 0.28); }
+    .profile-panel {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 22px; box-shadow: var(--shadow);
+    }
+    .review-item {
+      background: var(--surface-2); border: 1px solid var(--border);
+      border-radius: 12px; padding: 14px; margin-bottom: 10px;
+    }
+    .gallery-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(195px, 1fr)); gap: 12px; margin-top: 14px;
+    }
+    .gallery-item {
+      position: relative; border-radius: 12px; overflow: hidden;
+      border: 1px solid var(--border); background: var(--surface-2); height: 175px;
+    }
+    .gallery-item img, .gallery-item svg { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .gallery-del {
+      position: absolute; top: 6px; right: 6px; border: none; border-radius: 8px;
+      background: rgba(0,0,0,0.75); color: #fff; padding: 4px 8px; font-size: 11px; cursor: pointer;
+    }
+
+    /* MODALS & DRAWER */
+    .backdrop {
+      position: fixed; inset: 0; background: rgba(0, 0, 0, 0.76);
+      z-index: 100;
+      display: grid; place-items: center; padding: 16px;
+    }
+    .modal {
+      background: var(--surface); border: 1px solid var(--border);
+      border-top: 3px solid var(--accent);
+      border-radius: 22px; width: 100%; max-width: 650px; max-height: 90vh;
+      overflow-y: auto; padding: 24px; box-shadow: var(--shadow); position: relative;
+    }
+    .modal-head {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 14px; padding-bottom: 12px; border-bottom: 1px solid var(--border);
+    }
+    .close-btn {
+      border: none; background: var(--surface-2); color: var(--text);
+      width: 36px; height: 36px; border-radius: 10px; font-size: 20px; cursor: pointer;
+    }
+    .plan-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+    .plan-card {
+      background: var(--surface-2); border: 2px solid var(--border);
+      border-radius: 14px; padding: 15px; cursor: pointer; transition: 0.2s;
+    }
+    .plan-card.selected { border-color: var(--accent); background: var(--accent-soft); }
+    .plan-price { font-size: 28px; font-weight: 800; color: var(--accent); margin: 4px 0; }
+    .pay-methods { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 12px 0; }
+    .pay-method {
+      background: var(--surface-2); border: 2px solid var(--border);
+      border-radius: 12px; padding: 12px; cursor: pointer; font-weight: 700; font-size: 13px; text-align: center; transition: 0.2s;
+    }
+    .pay-method.selected { border-color: var(--accent); background: var(--accent-soft); }
+    .summary-box {
+      background: var(--surface-2); border: 1px solid var(--border);
+      border-radius: 12px; padding: 13px 15px; display: flex; justify-content: space-between;
+      align-items: center; margin: 12px 0; font-weight: 700;
+    }
+
+    .drawer-backdrop {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.68); z-index: 100;
+      display: flex; justify-content: flex-end;
+    }
+    .drawer {
+      background: var(--surface); border-left: 1px solid var(--border);
+      width: 100%; max-width: 395px; height: 100%; padding: 20px; overflow-y: auto;
+    }
+    .saved-item {
+      display: flex; gap: 12px; align-items: center;
+      background: var(--surface-2); border: 1px solid var(--border);
+      border-radius: 12px; padding: 10px; margin-bottom: 10px;
+    }
+    .saved-thumb { width: 58px; height: 58px; border-radius: 10px; overflow: hidden; flex-shrink: 0; }
+    .saved-thumb img, .saved-thumb svg { width: 100%; height: 100%; object-fit: cover; }
+
+    /* FOOTER */
+    .footer {
+      border-top: 1px solid var(--border); margin-top: 40px; padding: 24px 0;
+      background: var(--surface); color: var(--text-muted); font-size: 13px;
+    }
+    .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+
+    .toast {
+      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+      background: #0F141D; color: #fff; padding: 11px 20px; border-radius: 999px;
+      font-size: 13px; font-weight: 700; z-index: 90; box-shadow: var(--shadow);
+      border: 1px solid var(--accent);
+    }
+
+    @media (max-width: 760px) {
+      .cards-list .coach-card { flex-direction: column; }
+      .cards-list .coach-media { width: 100%; height: 210px; }
+      .profile-hero { grid-template-columns: 1fr; }
+      .plan-grid, .pay-methods { grid-template-columns: 1fr; }
+      .swipe-controls { grid-template-columns: repeat(2, 1fr); }
+    }
+
+  </style>
+</head>
+<body data-theme="dark">
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="container header-inner">
+      <div class="brand display" id="brandHome">
+        <span class="brand-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+            <path d="M6 5v14M18 5v14M2 9v6M22 9v6M6 12h12"/>
+          </svg>
+        </span>
+        Find My Coach
+      </div>
+
+      <div class="header-actions">
+        <div class="theme-switch" role="group" aria-label="Wybór motywu">
+          <button type="button" class="theme-btn" id="btnLight" data-set-theme="light">☀️ Jasny</button>
+          <button type="button" class="theme-btn active" id="btnDark" data-set-theme="dark">🌙 Ciemny</button>
+        </div>
+        <button type="button" class="btn" id="openClientBtn">
+          👤 <span id="clientBtnLabel">Konto klienta</span>
+        </button>
+        <button type="button" class="btn" id="openSavedBtn">
+          ❤️ Zapisani <span class="badge-count" id="savedCount">0</span>
+        </button>
+        <button type="button" class="btn btn-primary" id="openCoachBtn">Dla trenerów</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CATALOG VIEW -->
+  <main class="container" id="mainCatalogView">
+    <section class="hero">
+      <div class="hero-card">
+        <div class="hero-eyebrow">⚡ Warszawa • Sportowy Marketplace MVP</div>
+        <h1 class="display">Znajdź trenera na <span>swojej siłowni</span> w Warszawie</h1>
+        <p>Porównaj trenerów personalnych ze wszystkich dzielnic Warszawy, przeglądaj profile w stylu Athlete Card lub dopasuj trenera w szybkim trybie Swipe. Kontakt wyłącznie przez stronę — zero spamu.</p>
+        <div class="hud-stats">
+          <div class="hud-stat"><div class="hud-stat-val display" id="statCoaches">24<span>+</span></div><div class="hud-stat-lbl">Aktywnych trenerów</div></div>
+          <div class="hud-stat"><div class="hud-stat-val display">21</div><div class="hud-stat-lbl">Dzielnic Warszawy</div></div>
+          <div class="hud-stat"><div class="hud-stat-val display">&lt;15<span>min</span></div><div class="hud-stat-lbl">Śr. czas odpowiedzi</div></div>
+          <div class="hud-stat"><div class="hud-stat-val display">min. 2</div><div class="hud-stat-lbl">Dopasowania zawsze</div></div>
+        </div>
+        <div class="quick-goals" id="quickGoals"></div>
+      </div>
+    </section>
+
+        <!-- AUTH CALLOUT SECTION -->
+    <section class="filters-panel" id="clientAuthBanner" style="display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;border-left:4px solid var(--accent);margin-bottom:18px;">
+      <div>
+        <div class="display" style="font-size:24px;font-weight:800;line-height:1.1;">Masz już konto klienta?</div>
+        <div style="font-size:13px;color:var(--text-muted);margin-top:3px;">Zaloguj się, aby mieć dostęp do zapisanych trenerów — albo jeśli nie masz konta, zarejestruj się w 15 sekund.</div>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+        <button type="button" class="btn btn-primary" id="bannerLoginBtn">Zaloguj się</button>
+        <button type="button" class="btn" id="bannerRegisterBtn">Nie masz konta? Zarejestruj się</button>
+      </div>
+    </section>
+
+    <section class="filters-panel" aria-label="Filtry wyszukiwania">
+      <div class="filters-grid">
+        <div class="field">
+          <label for="fDistrict">Dzielnica Warszawy</label>
+          <select id="fDistrict"><option value="all">Cała Warszawa (21 rejonów)</option><option value="Wilanów">Wilanów</option><option value="Mokotów">Mokotów</option><option value="Śródmieście">Śródmieście</option><option value="Ochota">Ochota</option><option value="Wola">Wola</option><option value="Żoliborz">Żoliborz</option><option value="Praga-Północ">Praga-Północ</option><option value="Praga-Południe">Praga-Południe</option><option value="Powiśle">Powiśle</option><option value="Saska Kępa">Saska Kępa</option><option value="Gocław">Gocław</option><option value="Ursynów">Ursynów</option><option value="Bielany">Bielany</option><option value="Bemowo">Bemowo</option><option value="Białołęka">Białołęka</option><option value="Targówek">Targówek</option><option value="Wawer">Wawer</option><option value="Ursus">Ursus</option><option value="Włochy">Włochy</option><option value="Rembertów">Rembertów</option><option value="Wesoła">Wesoła</option></select>
+        </div>
+        <div class="field">
+          <label for="fGoal">Cel treningowy</label>
+          <select id="fGoal"><option value="all">Wszystkie cele</option><option value="Budowanie masy mięśniowej">Budowanie masy mięśniowej</option><option value="Redukcja tkanki tłuszczowej">Redukcja tkanki tłuszczowej</option><option value="Siła i trójbój">Siła i trójbój</option><option value="Kalistenika">Kalistenika</option><option value="Przygotowanie motoryczne">Przygotowanie motoryczne</option><option value="Zdrowy kręgosłup">Zdrowy kręgosłup</option><option value="Powrót po kontuzji">Powrót po kontuzji</option><option value="Trening kobiet / po ciąży">Trening kobiet / po ciąży</option><option value="Boks / sporty walki">Boks / sporty walki</option><option value="Mobilność i stretching">Mobilność i stretching</option><option value="Poprawa kondycji">Poprawa kondycji</option><option value="Pierwsze kroki na siłowni">Pierwsze kroki na siłowni</option></select>
+        </div>
+        <div class="field">
+          <label for="fBudget">Budżet za trening</label>
+          <select id="fBudget">
+            <option value="all">Dowolny budżet</option>
+            <option value="0-160">Do 160 zł</option>
+            <option value="161-210">161 – 210 zł</option>
+            <option value="211-999">Powyżej 210 zł</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="fTime">Pora dnia</label>
+          <select id="fTime">
+            <option value="all">Dowolna pora</option>
+            <option value="Rano">Rano (6:00–11:00)</option>
+            <option value="Południe">Południe (11:00–16:00)</option>
+            <option value="Wieczór">Wieczór (16:00–22:00)</option>
+            <option value="Elastycznie">Elastycznie</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="fMode">Tryb treningu</label>
+          <select id="fMode">
+            <option value="all">Dowolny tryb</option>
+            <option value="Na siłowni">Na siłowni</option>
+            <option value="Z dojazdem">Z dojazdem</option>
+            <option value="Online">Online</option>
+            <option value="Hybrydowo">Hybrydowo</option>
+          </select>
+        </div>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px;gap:10px;flex-wrap:wrap;">
+        <div id="activeFiltersBadge" style="font-size:12px;font-weight:700;color:var(--text-muted);">Aktywne filtry: <span style="color:var(--accent);" id="activeFiltersCount">0</span></div>
+        <button type="button" class="btn btn-sm" id="resetFiltersBtn">Resetuj filtry</button>
+      </div>
+    </section>
+
+    <div class="toolbar">
+      <div class="view-toggle">
+        <button type="button" class="view-btn active" data-view="grid">Siatka</button>
+        <button type="button" class="view-btn" data-view="list">Lista</button>
+        <button type="button" class="view-btn" data-view="swipe">🔥 Tryb Swipe</button>
+      </div>
+      <div class="results-meta" id="resultsMeta">Znaleziono 24 trenerów</div>
+    </div>
+
+    <section id="cardsContainer" class="cards-grid"></section>
+
+    <section id="swipeContainer" class="swipe-wrap hidden">
+      <div class="swipe-progress" id="swipeProgress">Karta 1 z 24</div>
+      <div id="swipeStage"></div>
+      <div class="swipe-controls">
+        <button type="button" class="btn" id="swipeSkipBtn">✕ Pomiń</button>
+        <button type="button" class="btn" id="swipeSaveBtn">❤️ Zapisz</button>
+        <button type="button" class="btn" id="swipeProfileBtn">👤 Profil</button>
+        <button type="button" class="btn btn-primary" id="swipeContactBtn">✉ Napisz</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- DEDICATED PROFILE VIEW -->
+  <section class="container profile-view hidden" id="profileView">
+    <button type="button" class="btn" id="backToSearchBtn">← Wróć do wyszukiwania</button>
+    <div id="profileContent"></div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div><strong>Find My Coach</strong> — Warszawa • Platforma dla trenerów i podopiecznych (MVP)</div>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <button type="button" class="btn btn-sm" id="footerThemeBtn">Przełącz motyw: Jasny / Ciemny</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- SAVED DRAWER -->
+  <div class="drawer-backdrop hidden" id="savedBackdrop">
+    <div class="drawer">
+      <div class="modal-head">
+        <h3 class="display" style="font-size:24px;">Zapisani trenerzy</h3>
+        <button type="button" class="close-btn" data-close="savedBackdrop">&times;</button>
+      </div>
+      <div id="savedList"></div>
+    </div>
+  </div>
+
+  <!-- CONTACT MODAL -->
+  <div class="backdrop hidden" id="contactBackdrop">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 class="display" style="font-size:24px;">Napisz do trenera</h3>
+        <button type="button" class="close-btn" data-close="contactBackdrop">&times;</button>
+      </div>
+      <div id="contactCoachInfo" style="margin-bottom:12px;color:var(--text-muted);font-size:13px;"></div>
+      <form id="contactForm">
+        <div class="field" style="margin-bottom:10px;">
+          <label for="cName">Twoje imię</label>
+          <input id="cName" required placeholder="np. Michał" />
+        </div>
+        <div class="field" style="margin-bottom:10px;">
+          <label for="cEmail">Twój e-mail lub telefon</label>
+          <input id="cEmail" required placeholder="np. michal@email.pl" />
+        </div>
+        <div class="field" style="margin-bottom:10px;">
+          <label>Szybki szablon</label>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;">
+            <button type="button" class="goal-pill tpl-btn" data-msg="Cześć! Chciałbym umówić się na bezpłatną konsultację i pierwszy trening próbny.">Konsultacja próbna</button>
+            <button type="button" class="goal-pill tpl-btn" data-msg="Hej, szukam trenera na 2–3 treningi w tygodniu. Jakie masz wolne godziny?">2–3x w tygodniu</button>
+          </div>
+          <textarea id="cMsg" required placeholder="Napisz swój cel i preferowane dni..."></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Wyślij wiadomość przez Find My Coach</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- FOR COACHES 3-STEP MODAL -->
+  <div class="backdrop hidden" id="coachBackdrop">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 class="display" style="font-size:26px;">Dla trenerów — Dodaj swój profil</h3>
+        <button type="button" class="close-btn" data-close="coachBackdrop">&times;</button>
+      </div>
+
+      <!-- STEP 1 -->
+      <div id="coachStep1">
+        <p style="font-size:13px;color:var(--text-muted);margin-bottom:12px;">Krok 1 z 3: Wybierz plan abonamentowy (0% prowizji od treningów) i uzupełnij profil.</p>
+        <div class="plan-grid">
+          <div class="plan-card selected" data-plan="Standard" data-price="99">
+            <div style="font-weight:700;">Plan Standard</div>
+            <div class="plan-price display">99 zł <small style="font-size:13px;color:var(--text-muted);">/ mies.</small></div>
+            <div style="font-size:12px;color:var(--text-muted);">Pełny profil w katalogu i trybie Swipe + kontakt przez stronę.</div>
+          </div>
+          <div class="plan-card" data-plan="Pro" data-price="179">
+            <div style="font-weight:700;">Plan Pro ⭐</div>
+            <div class="plan-price display">179 zł <small style="font-size:13px;color:var(--text-muted);">/ mies.</small></div>
+            <div style="font-size:12px;color:var(--text-muted);">Odznaka PRO, wyższa pozycja w wynikach i priorytet w Swipe.</div>
+          </div>
+        </div>
+        <label style="display:flex;align-items:center;gap:8px;font-size:13px;margin-bottom:12px;cursor:pointer;">
+          <input type="checkbox" id="boostCheck" /> Dodaj <strong>Boost dzielnicy (+49 zł / tydzień)</strong>
+        </label>
+
+        <div class="filters-grid" style="grid-template-columns:1fr 1fr;">
+          <div class="field"><label>Imię i nazwisko</label><input id="newName" placeholder="np. Kamil Nowak" /></div>
+          <div class="field"><label>Płeć postaci</label><select id="newGender"><option value="M">Mężczyzna</option><option value="F">Kobieta</option></select></div>
+          <div class="field"><label>Dzielnica</label><select id="newDistrict"><option value="Wilanów">Wilanów</option><option value="Mokotów">Mokotów</option><option value="Śródmieście">Śródmieście</option><option value="Ochota">Ochota</option><option value="Wola">Wola</option><option value="Żoliborz">Żoliborz</option><option value="Praga-Północ">Praga-Północ</option><option value="Praga-Południe">Praga-Południe</option><option value="Powiśle">Powiśle</option><option value="Saska Kępa">Saska Kępa</option><option value="Gocław">Gocław</option><option value="Ursynów">Ursynów</option><option value="Bielany">Bielany</option><option value="Bemowo">Bemowo</option><option value="Białołęka">Białołęka</option><option value="Targówek">Targówek</option><option value="Wawer">Wawer</option><option value="Ursus">Ursus</option><option value="Włochy">Włochy</option><option value="Rembertów">Rembertów</option><option value="Wesoła">Wesoła</option></select></div>
+          <div class="field"><label>Główny cel</label><select id="newGoal"><option value="Budowanie masy mięśniowej">Budowanie masy mięśniowej</option><option value="Redukcja tkanki tłuszczowej">Redukcja tkanki tłuszczowej</option><option value="Siła i trójbój">Siła i trójbój</option><option value="Kalistenika">Kalistenika</option><option value="Przygotowanie motoryczne">Przygotowanie motoryczne</option><option value="Zdrowy kręgosłup">Zdrowy kręgosłup</option><option value="Powrót po kontuzji">Powrót po kontuzji</option><option value="Trening kobiet / po ciąży">Trening kobiet / po ciąży</option><option value="Boks / sporty walki">Boks / sporty walki</option><option value="Mobilność i stretching">Mobilność i stretching</option><option value="Poprawa kondycji">Poprawa kondycji</option><option value="Pierwsze kroki na siłowni">Pierwsze kroki na siłowni</option></select></div>
+          <div class="field"><label>Cena za trening (zł)</label><input type="number" id="newPrice" value="180" min="50" max="600" /></div>
+          <div class="field"><label>Tryb</label><select id="newMode"><option>Na siłowni</option><option>Z dojazdem</option><option>Online</option><option>Hybrydowo</option></select></div>
+        </div>
+        <div class="field" style="margin-top:10px;">
+          <label>Krótki opis / siłownia</label>
+          <input id="newGym" placeholder="np. Zdrofit Wilanów • 6 lat doświadczenia" />
+        </div>
+        <div class="field" style="margin-top:10px;">
+          <label>Własne zdjęcie (opcjonalnie z urządzenia)</label>
+          <input type="file" id="newPhotoFile" accept="image/*" />
+        </div>
+
+        <div class="summary-box">
+          <span>Do zapłaty:</span>
+          <span id="step1Total" style="color:var(--accent);font-size:20px;">99 zł</span>
+        </div>
+        <button type="button" class="btn btn-primary btn-block" id="toStep2Btn">Przejdź do płatności →</button>
+      </div>
+
+      <!-- STEP 2 -->
+      <div id="coachStep2" class="hidden">
+        <p style="font-size:13px;color:var(--text-muted);margin-bottom:10px;">Krok 2 z 3: Wybierz metodę płatności (symulacja Checkout MVP).</p>
+        <div class="summary-box">
+          <span id="step2Summary">Plan Standard</span>
+          <span id="step2Total" style="color:var(--accent);font-size:20px;">99 zł</span>
+        </div>
+        <div class="pay-methods">
+          <div class="pay-method selected" data-pay="BLIK">⚡ BLIK</div>
+          <div class="pay-method" data-pay="Karta">💳 Karta płatnicza</div>
+          <div class="pay-method" data-pay="Przelewy24">🏦 Przelewy24 / PayU</div>
+          <div class="pay-method" data-pay="ApplePay"> Apple Pay / Google Pay</div>
+        </div>
+        <div class="field" id="blikField" style="margin-bottom:12px;">
+          <label>Kod BLIK (6 cyfr — demo)</label>
+          <input id="blikCode" maxlength="6" placeholder="123456" />
+        </div>
+        <div style="display:flex;gap:10px;">
+          <button type="button" class="btn" id="backStep1Btn">← Wróć</button>
+          <button type="button" class="btn btn-primary" style="flex:1;" id="payConfirmBtn">Opłać i aktywuj profil</button>
+        </div>
+      </div>
+
+      <!-- STEP 3 -->
+      <div id="coachStep3" class="hidden" style="text-align:center;padding:16px 0;">
+        <div style="font-size:48px;margin-bottom:8px;">✅</div>
+        <h3 class="display" style="font-size:30px;margin-bottom:6px;">Profil został aktywowany!</h3>
+        <p style="color:var(--text-muted);font-size:14px;margin-bottom:16px;" id="step3Text"></p>
+        <button type="button" class="btn btn-primary" id="finishCoachBtn">Zobacz swój profil na liście</button>
+      </div>
+    </div>
+  </div>
+
+    <!-- CLIENT LOGIN / REGISTER MODAL -->
+  <div class="backdrop hidden" id="clientBackdrop">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 class="display" style="font-size:26px;">Konto klienta</h3>
+        <button type="button" class="close-btn" data-close="clientBackdrop">&times;</button>
+      </div>
+
+      <div id="clientLoggedInBox" class="hidden" style="margin-bottom:16px;padding:14px;background:var(--surface-2);border:1px solid var(--border);border-radius:12px;">
+        <div style="font-weight:700;font-size:15px;" id="clientSessionName">Zalogowano</div>
+        <div style="font-size:12px;color:var(--text-muted);margin-top:2px;" id="clientSessionEmail"></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">
+          <button type="button" class="btn btn-sm" id="clientOpenSavedFromModal">❤️ Zapisani trenerzy</button>
+          <button type="button" class="btn btn-sm" id="clientLogoutBtn">Wyloguj się</button>
+        </div>
+      </div>
+
+      <div class="view-toggle" style="margin-bottom:14px;">
+        <button type="button" class="view-btn active" id="tabClientLogin" data-ctab="login">Zaloguj się</button>
+        <button type="button" class="view-btn" id="tabClientRegister" data-ctab="register">Załóż konto</button>
+      </div>
+
+            <button type="button" class="btn btn-block" id="btnGoogleAuth" style="margin-bottom:12px;background:#fff;color:#1F2937;border:1px solid #CBD5E1;font-weight:700;">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+          <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+          <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+          <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l3.66-2.85z"/>
+          <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.85c.87-2.6 3.3-4.53 6.16-4.53z"/>
+        </svg>
+        Kontynuuj z Google
+      </button>
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;color:var(--text-muted);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;">
+        <span style="flex:1;height:1px;background:var(--border);"></span>
+        <span>lub przez e-mail</span>
+        <span style="flex:1;height:1px;background:var(--border);"></span>
+      </div>
+
+      <form id="clientLoginForm">
+        <div class="field" style="margin-bottom:10px;">
+          <label for="clEmail">E-mail</label>
+          <input id="clEmail" type="email" required placeholder="np. michal@email.pl" />
+        </div>
+        <div class="field" style="margin-bottom:12px;">
+          <label for="clPass">Hasło</label>
+          <input id="clPass" type="password" required placeholder="Twoje hasło" />
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Wejdź na konto klienta</button>
+        <div style="text-align:center;margin-top:12px;font-size:13px;color:var(--text-muted);">
+          Nie masz jeszcze konta? <button type="button" id="goRegisterFromLogin" style="background:none;border:none;color:var(--accent);font-weight:700;cursor:pointer;text-decoration:underline;font-family:inherit;font-size:13px;">Zarejestruj się</button>
+        </div>
+      </form>
+
+      <form id="clientRegisterForm" class="hidden">
+        <div class="field" style="margin-bottom:10px;">
+          <label for="crName">Imię i nazwisko</label>
+          <input id="crName" required placeholder="np. Michał Kowalski" />
+        </div>
+        <div class="field" style="margin-bottom:10px;">
+          <label for="crEmail">E-mail</label>
+          <input id="crEmail" type="email" required placeholder="np. michal@email.pl" />
+        </div>
+        <div class="field" style="margin-bottom:10px;">
+          <label for="crDistrict">Ulubiona dzielnica</label>
+          <select id="crDistrict">
+            <option value="Wilanów">Wilanów</option><option value="Mokotów">Mokotów</option><option value="Śródmieście">Śródmieście</option><option value="Ochota">Ochota</option><option value="Wola">Wola</option><option value="Żoliborz">Żoliborz</option><option value="Praga-Północ">Praga-Północ</option><option value="Praga-Południe">Praga-Południe</option><option value="Powiśle">Powiśle</option><option value="Saska Kępa">Saska Kępa</option><option value="Gocław">Gocław</option><option value="Ursynów">Ursynów</option><option value="Bielany">Bielany</option><option value="Bemowo">Bemowo</option><option value="Białołęka">Białołęka</option><option value="Targówek">Targówek</option><option value="Wawer">Wawer</option><option value="Ursus">Ursus</option><option value="Włochy">Włochy</option><option value="Rembertów">Rembertów</option><option value="Wesoła">Wesoła</option>
+          </select>
+        </div>
+        <div class="field" style="margin-bottom:12px;">
+          <label for="crPass">Hasło (min. 4 znaki)</label>
+          <input id="crPass" type="password" minlength="4" required placeholder="Utwórz hasło" />
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Załóż konto klienta</button>
+        <div style="text-align:center;margin-top:12px;font-size:13px;color:var(--text-muted);">
+          Masz już konto? <button type="button" id="goLoginFromRegister" style="background:none;border:none;color:var(--accent);font-weight:700;cursor:pointer;text-decoration:underline;font-family:inherit;font-size:13px;">Zaloguj się</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast hidden" id="toast"></div>
+
+  <script>
+    const DISTRICTS = [
+      'Wilanów', 'Mokotów', 'Śródmieście', 'Ochota', 'Wola', 'Żoliborz',
+      'Praga-Północ', 'Praga-Południe', 'Powiśle', 'Saska Kępa', 'Gocław',
+      'Ursynów', 'Bielany', 'Bemowo', 'Białołęka', 'Targówek', 'Wawer',
+      'Ursus', 'Włochy', 'Rembertów', 'Wesoła'
+    ];
+
+    const GOALS = [
+      'Budowanie masy mięśniowej', 'Redukcja tkanki tłuszczowej', 'Siła i trójbój',
+      'Kalistenika', 'Przygotowanie motoryczne', 'Zdrowy kręgosłup',
+      'Powrót po kontuzji', 'Trening kobiet / po ciąży', 'Boks / sporty walki',
+      'Mobilność i stretching', 'Poprawa kondycji', 'Pierwsze kroki na siłowni'
+    ];
+
+    const TIMES = ['Rano', 'Południe', 'Wieczór', 'Elastycznie'];
+    const MODES = ['Na siłowni', 'Z dojazdem', 'Online', 'Hybrydowo'];
+
+    function makeAvatarSvg(name, gender, hue) {
+      const c1 = `hsl(${hue}, 65%, 22%)`;
+      const c2 = `hsl(${(hue + 38) % 360}, 72%, 14%)`;
+      const acc = `hsl(${(hue + 18) % 360}, 85%, 56%)`;
+      const initials = name.split(' ').map(w => w[0]).slice(0, 2).join('').toUpperCase();
+      const hair = gender === 'F'
+        ? `<path d="M120 74 C100 74 96 105 98 135 L108 135 C106 112 114 96 120 96 C126 96 134 112 132 135 L142 135 C144 105 140 74 120 74Z" fill="#1F2937"/>`
+        : `<path d="M104 86 C104 70 136 70 136 86 Z" fill="#1F2937"/>`;
+      return `data:image/svg+xml;utf8,` + encodeURIComponent(`
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">
+          <defs>
+            <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="${c1}"/>
+              <stop offset="100%" stop-color="${c2}"/>
+            </linearGradient>
+          </defs>
+          <rect width="240" height="240" fill="url(#g)"/>
+          <circle cx="195" cy="48" r="54" fill="${acc}" opacity="0.16"/>
+          <path d="M35 190 H205" stroke="rgba(255,255,255,0.12)" stroke-width="4" stroke-linecap="round"/>
+          <rect x="44" y="176" width="12" height="28" rx="3" fill="${acc}" opacity="0.45"/>
+          <rect x="184" y="176" width="12" height="28" rx="3" fill="${acc}" opacity="0.45"/>
+          <path d="M68 240 C74 172 95 148 120 148 C145 148 166 172 172 240 Z" fill="#111827" stroke="${acc}" stroke-width="2" stroke-opacity="0.5"/>
+          <circle cx="120" cy="100" r="24" fill="#E5B79C"/>
+          ${hair}
+          <text x="16" y="34" fill="rgba(255,255,255,0.22)" font-family="Arial,sans-serif" font-weight="800" font-size="22">${initials}</text>
+        </svg>
+      `);
+    }
+
+    const BASE_COACHES = [
+      { id: 1, name: 'Kamil Kowalski', gender: 'M', district: 'Wilanów', goal: 'Budowanie masy mięśniowej', price: 190, time: 'Wieczór', mode: 'Na siłowni', exp: 7, rating: 4.9, clients: 48, gym: 'Zdrofit Rondo Vogla', plan: 'Pro', boost: true, bio: 'Specjalizuję się w hipertrofii i bezpiecznym progresie siłowym. Pomagam przełamać stagnację i zbudować atletyczną sylwetkę bez kontuzji.' },
+      { id: 2, name: 'Anna Nowak', gender: 'F', district: 'Mokotów', goal: 'Redukcja tkanki tłuszczowej', price: 180, time: 'Rano', mode: 'Hybrydowo', exp: 6, rating: 4.9, clients: 62, gym: 'Zdrofit Mokotów', plan: 'Pro', boost: false, bio: 'Układam proste plany treningowe i żywieniowe dopasowane do pracy biurowej. Trwała redukcja bez głodówek.' },
+      { id: 3, name: 'Mateusz Zieliński', gender: 'M', district: 'Śródmieście', goal: 'Siła i trójbój', price: 220, time: 'Wieczór', mode: 'Na siłowni', exp: 9, rating: 5.0, clients: 39, gym: 'CityFit Rondo ONZ', plan: 'Pro', boost: true, bio: 'Przygotowuję do trójboju i uczę perfekcyjnej techniki przysiadu, wyciskania i martwego ciągu.' },
+      { id: 4, name: 'Karolina Wiśniewska', gender: 'F', district: 'Żoliborz', goal: 'Trening kobiet / po ciąży', price: 175, time: 'Południe', mode: 'Z dojazdem', exp: 5, rating: 4.8, clients: 41, gym: 'Studio Żoliborz', plan: 'Standard', boost: false, bio: 'Bezpieczny powrót do formy, wzmocnienie core i dna miednicy oraz budowanie pewności siebie.' },
+      { id: 5, name: 'Jakub Mazur', gender: 'M', district: 'Wola', goal: 'Kalistenika', price: 160, time: 'Elastycznie', mode: 'Na siłowni', exp: 4, rating: 4.8, clients: 27, gym: 'Total Fitness Wola', plan: 'Standard', boost: false, bio: 'Nauka podciągania, dipów, muscle-upa i stania na rękach od podstaw.' },
+      { id: 6, name: 'Magda Dąbrowska', gender: 'F', district: 'Powiśle', goal: 'Mobilność i stretching', price: 195, time: 'Rano', mode: 'Hybrydowo', exp: 8, rating: 4.9, clients: 53, gym: 'Atelier Powiśle', plan: 'Pro', boost: false, bio: 'Poprawiam zakresy ruchu, uwalniam napięcia z bioder i barków, przygotowuję ciało pod sport.' },
+      { id: 7, name: 'Piotr Kamiński', gender: 'M', district: 'Ochota', goal: 'Przygotowanie motoryczne', price: 210, time: 'Wieczór', mode: 'Na siłowni', exp: 7, rating: 4.9, clients: 34, gym: 'Zdrofit Ochota', plan: 'Standard', boost: true, bio: 'Szybkość, moc i wytrzymałość pod koszykówkę, piłkę nożną i sporty rakietowe.' },
+      { id: 8, name: 'Weronika Krawczyk', gender: 'F', district: 'Saska Kępa', goal: 'Zdrowy kręgosłup', price: 185, time: 'Południe', mode: 'Z dojazdem', exp: 6, rating: 4.9, clients: 46, gym: 'Studio Saska', plan: 'Standard', boost: false, bio: 'Skuteczny trening medyczny dla osób pracujących przy biurku i z bólami pleców.' },
+      { id: 9, name: 'Tomasz Lewandowski', gender: 'M', district: 'Wawer', goal: 'Pierwsze kroki na siłowni', price: 150, time: 'Rano', mode: 'Na siłowni', exp: 5, rating: 4.8, clients: 51, gym: 'Zdrofit Wawer', plan: 'Standard', boost: false, bio: 'Cierpliwie wprowadzam w świat siłowni. Nauczysz się obsługi sprzętu i podstawowych wzorców ruchu.' },
+      { id: 10, name: 'Natalia Jankowska', gender: 'F', district: 'Ursynów', goal: 'Poprawa kondycji', price: 165, time: 'Wieczór', mode: 'Hybrydowo', exp: 4, rating: 4.7, clients: 29, gym: 'Zdrofit Ursynów', plan: 'Standard', boost: false, bio: 'Dynamiczne treningi obwodowe i kondycyjne, które podkręcają wydolność i dają zastrzyk energii.' },
+      { id: 11, name: 'Dawid Woźniak', gender: 'M', district: 'Praga-Południe', goal: 'Boks / sporty walki', price: 200, time: 'Wieczór', mode: 'Na siłowni', exp: 8, rating: 4.9, clients: 44, gym: 'Fight Club Praga', plan: 'Pro', boost: false, bio: 'Tarcze bokserskie, praca nóg i kondycja ringowa dla początkujących oraz średniozaawansowanych.' },
+      { id: 12, name: 'Zofia Kozłowska', gender: 'F', district: 'Gocław', goal: 'Powrót po kontuzji', price: 215, time: 'Południe', mode: 'Z dojazdem', exp: 7, rating: 5.0, clients: 31, gym: 'Rehab Gym Gocław', plan: 'Pro', boost: false, bio: 'Bezpieczna odbudowa siły i stabilizacji po urazach kolan, barków oraz kręgosłupa.' },
+      { id: 13, name: 'Łukasz Grabowski', gender: 'M', district: 'Bielany', goal: 'Budowanie masy mięśniowej', price: 170, time: 'Elastycznie', mode: 'Na siłowni', exp: 6, rating: 4.8, clients: 37, gym: 'Zdrofit Bielany', plan: 'Standard', boost: false, bio: 'Konkretny plan hipertroficzny oparty na mierzalnym progresie objętości.' },
+      { id: 14, name: 'Oliwia Pawłowska', gender: 'F', district: 'Bemowo', goal: 'Redukcja tkanki tłuszczowej', price: 155, time: 'Rano', mode: 'Online', exp: 4, rating: 4.8, clients: 40, gym: 'Online / Bemowo', plan: 'Standard', boost: false, bio: 'Stały kontakt online, korekta techniki z nagrań i realna zmiana nawyków.' },
+      { id: 15, name: 'Michał Piotrowski', gender: 'M', district: 'Białołęka', goal: 'Siła i trójbój', price: 165, time: 'Wieczór', mode: 'Na siłowni', exp: 5, rating: 4.7, clients: 25, gym: 'Zdrofit Białołęka', plan: 'Standard', boost: false, bio: 'Progresywny trening siłowy dla mężczyzn i kobiet na każdym poziomie.' },
+      { id: 16, name: 'Julia Michalska', gender: 'F', district: 'Targówek', goal: 'Pierwsze kroki na siłowni', price: 145, time: 'Elastycznie', mode: 'Na siłowni', exp: 3, rating: 4.8, clients: 22, gym: 'CityFit Targówek', plan: 'Standard', boost: false, bio: 'Zero stresu na sali — nauczę Cię treningu, który pokochasz.' },
+      { id: 17, name: 'Szymon Nowicki', gender: 'M', district: 'Praga-Północ', goal: 'Kalistenika', price: 175, time: 'Południe', mode: 'Na siłowni', exp: 6, rating: 4.9, clients: 33, gym: 'Street Workout Praga', plan: 'Standard', boost: false, bio: 'Siła względna, kontrola ciała i imponujące elementy na drążku.' },
+      { id: 18, name: 'Aleksandra Adamczyk', gender: 'F', district: 'Ursus', goal: 'Trening kobiet / po ciąży', price: 170, time: 'Rano', mode: 'Z dojazdem', exp: 5, rating: 4.9, clients: 36, gym: 'Dojazd Ursus', plan: 'Standard', boost: false, bio: 'Indywidualne podejście do kobiecej sylwetki i zdrowia.' },
+      { id: 19, name: 'Bartosz Dudek', gender: 'M', district: 'Włochy', goal: 'Przygotowanie motoryczne', price: 195, time: 'Elastycznie', mode: 'Hybrydowo', exp: 7, rating: 4.8, clients: 28, gym: 'Gym Włochy', plan: 'Standard', boost: false, bio: 'Treningi pod bieganie, tenis i gry zespołowe.' },
+      { id: 20, name: 'Martyna Sikora', gender: 'F', district: 'Rembertów', goal: 'Zdrowy kręgosłup', price: 160, time: 'Południe', mode: 'Online', exp: 6, rating: 4.9, clients: 45, gym: 'Online / Rembertów', plan: 'Standard', boost: false, bio: 'Bezpieczne wzmacnianie pleców i poprawa postawy w domowych warunkach.' },
+      { id: 21, name: 'Filip Walczak', gender: 'M', district: 'Wesoła', goal: 'Budowanie masy mięśniowej', price: 180, time: 'Wieczór', mode: 'Na siłowni', exp: 5, rating: 4.8, clients: 29, gym: 'Studio Wesoła', plan: 'Pro', boost: false, bio: 'Trening siłowy 1 na 1 nastawiony na widoczne efekty w 12 tygodni.' },
+      { id: 22, name: 'Patrycja Górska', gender: 'F', district: 'Wilanów', goal: 'Redukcja tkanki tłuszczowej', price: 210, time: 'Rano', mode: 'Na siłowni', exp: 8, rating: 5.0, clients: 57, gym: 'Zdrofit Wilanów', plan: 'Pro', boost: true, bio: 'Kompleksowe prowadzenie sylwetkowe w Miasteczku Wilanów.' },
+      { id: 23, name: 'Krzysztof Rutkowski', gender: 'M', district: 'Mokotów', goal: 'Boks / sporty walki', price: 225, time: 'Elastycznie', mode: 'Z dojazdem', exp: 10, rating: 5.0, clients: 42, gym: 'Mokotów Box', plan: 'Pro', boost: false, bio: 'Były zawodnik boksu — technika, kondycja i maksymalne spalanie kalorii.' },
+      { id: 24, name: 'Ewa Baranska', gender: 'F', district: 'Śródmieście', goal: 'Mobilność i stretching', price: 190, time: 'Południe', mode: 'Online', exp: 6, rating: 4.9, clients: 49, gym: 'Studio Centrum', plan: 'Standard', boost: false, bio: 'Poprawa mobilności, głębokie rozciąganie i świadoma praca z oddechem.' }
+    ].map((c, i) => ({
+      ...c,
+      photo: makeAvatarSvg(c.name, c.gender, (i * 29 + 12) % 360),
+      reviews: [
+        { author: 'Marek K.', rating: 5, text: 'Super podejście, świetna technika i konkretny plan od pierwszego treningu!' },
+        { author: 'Kasia P.', rating: c.rating >= 4.9 ? 5 : 4, text: 'Po 2 miesiącach widzę ogromny progres i w końcu lubię chodzić na siłownię.' }
+      ],
+      gallery: [
+        makeAvatarSvg(c.name + ' 1', c.gender, (i * 29 + 150) % 360),
+        makeAvatarSvg(c.name + ' 2', c.gender, (i * 29 + 240) % 360)
+      ]
+    }));
+
+    
+    function safeGet(key, fallback) {
+      try { const v = localStorage.getItem(key); return v ? JSON.parse(v) : fallback; }
+      catch (e) { return fallback; }
+    }
+    function safeSet(key, val) {
+      try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
+    }
+
+    const STORAGE_KEYS = {
+      theme: 'fmc_theme',
+      saved: 'fmc_saved',
+      customCoaches: 'fmc_custom_coaches',
+      reviews: 'fmc_reviews',
+      galleries: 'fmc_galleries',
+      clientUsers: 'fmc_client_users',
+      clientSession: 'fmc_client_session'
+    };
+
+    let state = {
+      view: 'grid',
+      savedIds: safeGet(STORAGE_KEYS.saved, []),
+      customCoaches: safeGet(STORAGE_KEYS.customCoaches, []),
+      extraReviews: safeGet(STORAGE_KEYS.reviews, {}),
+      extraGalleries: safeGet(STORAGE_KEYS.galleries, {}),
+      currentFiltered: [],
+      swipeIndex: 0,
+      activeProfileId: null,
+      activeProfileTab: 'opis',
+      contactCoachId: null,
+      selectedPlan: { name: 'Standard', price: 99 },
+      boost: false,
+      payMethod: 'BLIK',
+      uploadedCoachPhoto: null,
+      clientUsers: safeGet('fmc_client_users', []),
+      clientSession: safeGet('fmc_client_session', null)
+    };
+
+    function allCoaches() {
+      return [...state.customCoaches, ...BASE_COACHES];
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => el.classList.add('hidden'), 2600);
+    }
+
+    function applyTheme(theme) {
+      const t = theme === 'light' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', t);
+      document.body.setAttribute('data-theme', t);
+      try { localStorage.setItem(STORAGE_KEYS.theme, t); } catch(e) {}
+      document.getElementById('btnLight').classList.toggle('active', t === 'light');
+      document.getElementById('btnDark').classList.toggle('active', t === 'dark');
+    }
+
+    function matchBudget(price, range) {
+      if (range === 'all') return true;
+      const [min, max] = range.split('-').map(Number);
+      return price >= min && price <= max;
+    }
+
+    function ensureMinTwoMatches(filtered, f) {
+      if (filtered.length >= 2) return filtered;
+      const out = [...filtered];
+      const namesM = ['Adam Lis', 'Rafał Sadowski', 'Tomasz Bąk', 'Konrad Chmiel'];
+      const namesF = ['Maja Król', 'Laura Sobczak', 'Paulina Wójcik', 'Marta Kania'];
+      let idx = 0;
+      while (out.length < 2 && idx < 10) {
+        const isF = (idx + out.length) % 2 === 1;
+        const name = isF ? namesF[(idx + f.district.length) % namesF.length] : namesM[(idx + f.goal.length) % namesM.length];
+        const district = f.district !== 'all' ? f.district : DISTRICTS[(idx * 5) % DISTRICTS.length];
+        const goal = f.goal !== 'all' ? f.goal : GOALS[(idx * 3) % GOALS.length];
+        const price = f.budget === '0-160' ? 150 + idx * 10 : f.budget === '161-210' ? 175 + idx * 20 : f.budget === '211-999' ? 225 + idx * 15 : 180 + idx * 15;
+        const time = f.time !== 'all' ? f.time : TIMES[idx % TIMES.length];
+        const mode = f.mode !== 'all' ? f.mode : MODES[idx % MODES.length];
+        const id = 9000 + out.length + district.length * 10 + goal.length;
+        const hue = (id * 37) % 360;
+        out.push({
+          id, name, gender: isF ? 'F' : 'M', district, goal, price, time, mode,
+          exp: 5 + idx * 2, rating: 4.8 + idx * 0.1, clients: 28 + idx * 9,
+          gym: `Studio ${district}`, plan: idx === 0 ? 'Pro' : 'Standard', boost: false,
+          bio: `Dopasowany specjalista w dzielnicy ${district}. Prowadzę treningi pod cel: ${goal}.`,
+          photo: makeAvatarSvg(name, isF ? 'F' : 'M', hue),
+          reviews: [{ author: 'Klient', rating: 5, text: 'Świetna organizacja treningu i szybkie efekty!' }],
+          gallery: [makeAvatarSvg(name + ' G', isF ? 'F' : 'M', (hue + 120) % 360)]
+        });
+        idx++;
+      }
+      return out;
+    }
+
+    function getActiveFilters() {
+      return {
+        district: document.getElementById('fDistrict').value,
+        goal: document.getElementById('fGoal').value,
+        budget: document.getElementById('fBudget').value,
+        time: document.getElementById('fTime').value,
+        mode: document.getElementById('fMode').value
+      };
+    }
+
+    function getCoachReviews(coach) {
+      return [...(state.extraReviews[coach.id] || []), ...(coach.reviews || [])];
+    }
+
+    function getCoachGallery(coach) {
+      return [...(state.extraGalleries[coach.id] || []), ...(coach.gallery || [])];
+    }
+
+    function getCoachAvgRating(coach) {
+      const revs = getCoachReviews(coach);
+      if (!revs.length) return coach.rating.toFixed(1);
+      return (revs.reduce((s, r) => s + Number(r.rating), 0) / revs.length).toFixed(1);
+    }
+
+    function findCoachById(id) {
+      return allCoaches().find(c => c.id === id) || state.currentFiltered.find(c => c.id === id);
+    }
+
+    function renderCatalog() {
+      const f = getActiveFilters();
+      let filtered = allCoaches().filter(c =>
+        (f.district === 'all' || c.district === f.district) &&
+        (f.goal === 'all' || c.goal === f.goal) &&
+        matchBudget(c.price, f.budget) &&
+        (f.time === 'all' || c.time === f.time || c.time === 'Elastycznie') &&
+        (f.mode === 'all' || c.mode === f.mode)
+      );
+      filtered = ensureMinTwoMatches(filtered, f);
+      state.currentFiltered = filtered;
+      if (state.swipeIndex >= filtered.length) state.swipeIndex = 0;
+
+      document.getElementById('statCoaches').innerHTML = `${allCoaches().length}<span>+</span>`;
+      document.getElementById('resultsMeta').textContent = `Wyświetlono ${filtered.length} dopasowanych trenerów`;
+      const activeCnt = Object.values(f).filter(v => v !== 'all').length;
+      const cntEl = document.getElementById('activeFiltersCount');
+      if (cntEl) cntEl.textContent = activeCnt;
+
+      const cardsEl = document.getElementById('cardsContainer');
+      const swipeEl = document.getElementById('swipeContainer');
+
+      if (state.view === 'swipe') {
+        cardsEl.classList.add('hidden');
+        swipeEl.classList.remove('hidden');
+        renderSwipeCard();
+        return;
+      }
+
+      swipeEl.classList.add('hidden');
+      cardsEl.classList.remove('hidden');
+      cardsEl.className = state.view === 'list' ? 'cards-list' : 'cards-grid';
+
+      cardsEl.innerHTML = filtered.map(c => {
+        const isSaved = state.savedIds.includes(c.id);
+        return `
+          <article class="coach-card">
+            <div class="coach-media">
+              <img src="${c.photo}" alt="${c.name}" />
+              <div class="card-badges">
+                <div style="display:flex;gap:5px;flex-wrap:wrap;">
+                  ${c.plan === 'Pro' ? '<span class="chip chip-pro">PRO</span>' : ''}
+                  ${c.boost ? '<span class="chip chip-boost">BOOST</span>' : ''}
+                </div>
+                <span class="chip chip-verified">✓ Verified</span>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="card-head">
+                <div>
+                  <div class="card-name display">${c.name}</div>
+                  <div class="card-sub">📍 ${c.district} • ${c.gym}</div>
+                </div>
+                <div class="card-price display">${c.price} zł<small>trening</small></div>
+              </div>
+              <div class="hud-row">
+                <div><strong>${c.exp} lat</strong><span>Dośw.</span></div>
+                <div><strong>★ ${getCoachAvgRating(c)}</strong><span>Ocena</span></div>
+                <div><strong>${c.clients}</strong><span>Klienci</span></div>
+              </div>
+              <div class="tags">
+                <span class="tag">${c.goal}</span>
+                <span class="tag">${c.time}</span>
+                <span class="tag">${c.mode}</span>
+              </div>
+              <div class="card-actions-top">
+                <button type="button" class="btn btn-sm btn-block" onclick="openProfile(${c.id})">Przejdź do profilu</button>
+              </div>
+              <div class="card-actions">
+                <button type="button" class="btn btn-sm" onclick="toggleSave(${c.id})">${isSaved ? '❤️ Zapisano' : '🤍 Zapisz'}</button>
+                <button type="button" class="btn btn-primary btn-sm" onclick="openContact(${c.id})">Napisz / Umów</button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function renderSwipeCard() {
+      const list = state.currentFiltered;
+      const c = list[state.swipeIndex];
+      document.getElementById('swipeProgress').textContent = `Karta ${state.swipeIndex + 1} z ${list.length}`;
+      const stage = document.getElementById('swipeStage');
+      if (!c) { stage.innerHTML = ''; return; }
+      stage.innerHTML = `
+        <div class="swipe-card">
+          <div class="swipe-media">
+            <img src="${c.photo}" alt="${c.name}" />
+            <div class="swipe-overlay">
+              <div style="display:flex;gap:6px;margin-bottom:8px;">
+                ${c.plan === 'Pro' ? '<span class="chip chip-pro">PRO</span>' : ''}
+                ${c.boost ? '<span class="chip chip-boost">BOOST</span>' : ''}
+                <span class="chip chip-verified">★ ${getCoachAvgRating(c)}</span>
+              </div>
+              <h2 class="display">${c.name}</h2>
+              <p>📍 ${c.district} • ${c.gym} • <strong>${c.price} zł / trening</strong></p>
+            </div>
+          </div>
+          <div class="swipe-info">
+            <div class="tags">
+              <span class="tag">${c.goal}</span>
+              <span class="tag">${c.time}</span>
+              <span class="tag">${c.mode}</span>
+            </div>
+            <p style="font-size:13px;color:var(--text-muted);">${c.bio}</p>
+          </div>
+        </div>
+      `;
+    }
+
+    window.toggleSave = function(id) {
+      if (state.savedIds.includes(id)) {
+        state.savedIds = state.savedIds.filter(x => x !== id);
+        showToast('Usunięto z zapisanych');
+      } else {
+        state.savedIds.push(id);
+        showToast('Dodano do zapisanych ❤️');
+      }
+      safeSet(STORAGE_KEYS.saved, state.savedIds);
+      document.getElementById('savedCount').textContent = state.savedIds.length;
+      renderCatalog();
+    };
+
+    window.openContact = function(id) {
+      const c = findCoachById(id);
+      if (!c) return;
+      state.contactCoachId = id;
+      document.getElementById('contactCoachInfo').innerHTML = `Odbiorca: <strong>${c.name}</strong> (${c.district}, ${c.price} zł/trening)`;
+      document.getElementById('contactBackdrop').classList.remove('hidden');
+    };
+
+    window.openProfile = function(id) {
+      state.activeProfileId = id;
+      state.activeProfileTab = 'opis';
+      document.getElementById('mainCatalogView').classList.add('hidden');
+      document.getElementById('profileView').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      renderProfile();
+    };
+
+    function renderProfile() {
+      const c = findCoachById(state.activeProfileId);
+      if (!c) return;
+      const reviews = getCoachReviews(c);
+      const gallery = getCoachGallery(c);
+
+      let tabBody = '';
+      if (state.activeProfileTab === 'opis') {
+        tabBody = `
+          <h3 class="display" style="font-size:24px;margin-bottom:8px;">O trenerze</h3>
+          <p style="margin-bottom:14px;color:var(--text-muted);">${c.bio}</p>
+          <div class="hud-row" style="margin-bottom:14px;">
+            <div><strong>${c.exp} lat</strong><span>Doświadczenie</span></div>
+            <div><strong>${c.mode}</strong><span>Tryb pracy</span></div>
+            <div><strong>${c.time}</strong><span>Dostępność</span></div>
+          </div>
+          <div class="tags"><span class="tag">${c.goal}</span><span class="tag">📍 ${c.district}</span><span class="tag">🏋️ ${c.gym}</span></div>
+        `;
+      } else if (state.activeProfileTab === 'opinie') {
+        tabBody = `
+          <h3 class="display" style="font-size:24px;margin-bottom:12px;">Opinie (${reviews.length}) • Średnia ★ ${getCoachAvgRating(c)}</h3>
+          <form id="reviewForm" style="margin-bottom:18px;padding:14px;background:var(--surface-2);border-radius:12px;">
+            <div class="filters-grid" style="grid-template-columns:1fr 140px;margin-bottom:8px;">
+              <div class="field"><label>Twoje imię</label><input id="revAuthor" required placeholder="np. Piotr" /></div>
+              <div class="field"><label>Ocena</label><select id="revRating"><option value="5">5 ★</option><option value="4">4 ★</option><option value="3">3 ★</option><option value="2">2 ★</option><option value="1">1 ★</option></select></div>
+            </div>
+            <div class="field" style="margin-bottom:8px;"><label>Treść opinii</label><textarea id="revText" required placeholder="Jak przebiegła współpraca?"></textarea></div>
+            <button type="submit" class="btn btn-primary btn-sm">Dodaj opinię</button>
+          </form>
+          ${reviews.map(r => `
+            <div class="review-item">
+              <div style="display:flex;justify-content:space-between;margin-bottom:4px;">
+                <strong>${r.author}</strong><span style="color:var(--warning);">${'★'.repeat(r.rating)}</span>
+              </div>
+              <div style="font-size:13px;color:var(--text-muted);">${r.text}</div>
+            </div>
+          `).join('')}
+        `;
+      } else {
+        tabBody = `
+          <h3 class="display" style="font-size:24px;margin-bottom:8px;">Zdjęcia i metamorfozy</h3>
+          <div class="field" style="margin-bottom:10px;">
+            <label>Wgraj zdjęcie (panel trenera)</label>
+            <input type="file" id="profileGalleryUpload" accept="image/*" />
+          </div>
+          <div class="gallery-grid">
+            ${gallery.map((src, i) => `
+              <div class="gallery-item">
+                <img src="${src}" alt="Zdjęcie ${i+1}" />
+                ${i < (state.extraGalleries[c.id] || []).length ? `<button type="button" class="gallery-del" onclick="deleteGalleryImg(${c.id}, ${i})">Usuń</button>` : ''}
+              </div>
+            `).join('')}
+          </div>
+        `;
+      }
+
+      document.getElementById('profileContent').innerHTML = `
+        <div class="profile-hero">
+          <div class="profile-hero-media"><img src="${c.photo}" alt="${c.name}" /></div>
+          <div class="profile-hero-info">
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              ${c.plan === 'Pro' ? '<span class="chip chip-pro">PRO</span>' : ''}
+              ${c.boost ? '<span class="chip chip-boost">BOOST</span>' : ''}
+              <span class="chip chip-verified">✓ Verified Coach</span>
+            </div>
+            <h1 class="display" style="font-size:40px;line-height:1;">${c.name}</h1>
+            <div style="color:var(--text-muted);font-size:14px;">📍 ${c.district} • ${c.gym}</div>
+            <div style="font-size:28px;font-weight:800;color:var(--accent);" class="display">${c.price} zł <small style="font-size:14px;color:var(--text-muted);">/ trening</small></div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:auto;">
+              <button type="button" class="btn btn-primary" onclick="openContact(${c.id})">✉ Napisz / Umów się</button>
+              <button type="button" class="btn" onclick="toggleSave(${c.id})">${state.savedIds.includes(c.id) ? '❤️ Zapisano' : '🤍 Zapisz profil'}</button>
+            </div>
+          </div>
+        </div>
+        <div class="profile-tabs">
+          <button type="button" class="profile-tab ${state.activeProfileTab === 'opis' ? 'active' : ''}" data-ptab="opis">Opis</button>
+          <button type="button" class="profile-tab ${state.activeProfileTab === 'opinie' ? 'active' : ''}" data-ptab="opinie">Opinie (${reviews.length})</button>
+          <button type="button" class="profile-tab ${state.activeProfileTab === 'zdjecia' ? 'active' : ''}" data-ptab="zdjecia">Zdjęcia (${gallery.length})</button>
+        </div>
+        <div class="profile-panel">${tabBody}</div>
+      `;
+
+      document.querySelectorAll('[data-ptab]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.activeProfileTab = btn.dataset.ptab;
+          renderProfile();
+        });
+      });
+
+      const revForm = document.getElementById('reviewForm');
+      if (revForm) {
+        revForm.addEventListener('submit', e => {
+          e.preventDefault();
+          const author = document.getElementById('revAuthor').value.trim();
+          const rating = Number(document.getElementById('revRating').value);
+          const text = document.getElementById('revText').value.trim();
+          if (!state.extraReviews[c.id]) state.extraReviews[c.id] = [];
+          state.extraReviews[c.id].unshift({ author, rating, text });
+          safeSet(STORAGE_KEYS.reviews, state.extraReviews);
+          showToast('Opinia została dodana!');
+          renderProfile();
+          renderCatalog();
+        });
+      }
+
+      const galInput = document.getElementById('profileGalleryUpload');
+      if (galInput) {
+        galInput.addEventListener('change', e => {
+          const file = e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = () => {
+            if (!state.extraGalleries[c.id]) state.extraGalleries[c.id] = [];
+            state.extraGalleries[c.id].unshift(reader.result);
+            safeSet(STORAGE_KEYS.galleries, state.extraGalleries);
+            showToast('Zdjęcie dodane do galerii!');
+            renderProfile();
+          };
+          reader.readAsDataURL(file);
+        });
+      }
+    }
+
+    window.deleteGalleryImg = function(coachId, idx) {
+      state.extraGalleries[coachId].splice(idx, 1);
+      safeSet(STORAGE_KEYS.galleries, state.extraGalleries);
+      renderProfile();
+    };
+
+    function updatePlanTotals() {
+      const total = state.selectedPlan.price + (state.boost ? 49 : 0);
+      document.getElementById('step1Total').textContent = `${total} zł`;
+      document.getElementById('step2Total').textContent = `${total} zł`;
+      document.getElementById('step2Summary').textContent = `Plan ${state.selectedPlan.name}` + (state.boost ? ' + Boost dzielnicy' : '');
+    }
+
+    
+    window.openCoachModal = function() {
+      const s1 = document.getElementById('coachStep1');
+      const s2 = document.getElementById('coachStep2');
+      const s3 = document.getElementById('coachStep3');
+      const modal = document.getElementById('coachBackdrop');
+      if (s1) s1.classList.remove('hidden');
+      if (s2) s2.classList.add('hidden');
+      if (s3) s3.classList.add('hidden');
+      if (modal) modal.classList.remove('hidden');
+      if (typeof updatePlanTotals === 'function') updatePlanTotals();
+    };
+
+    window.closeCoachModal = function() {
+      const modal = document.getElementById('coachBackdrop');
+      if (modal) modal.classList.add('hidden');
+    };
+
+    document.addEventListener('DOMContentLoaded', () => {
+      // Populate selects
+      const fDistrict = document.getElementById('fDistrict');
+      const newDistrict = document.getElementById('newDistrict');
+      fDistrict.innerHTML = '<option value="all">Cała Warszawa (21 rejonów)</option>' + DISTRICTS.map(d => `<option value="${d}">${d}</option>`).join('');
+      newDistrict.innerHTML = DISTRICTS.map(d => `<option value="${d}">${d}</option>`).join('');
+
+      const fGoal = document.getElementById('fGoal');
+      const newGoal = document.getElementById('newGoal');
+      fGoal.innerHTML = '<option value="all">Wszystkie cele</option>' + GOALS.map(g => `<option value="${g}">${g}</option>`).join('');
+      newGoal.innerHTML = GOALS.map(g => `<option value="${g}">${g}</option>`).join('');
+
+      // Quick goal pills
+      const quickGoals = document.getElementById('quickGoals');
+      quickGoals.innerHTML = GOALS.slice(0, 6).map(g => `<button type="button" class="goal-pill" data-qgoal="${g}">${g}</button>`).join('');
+      quickGoals.querySelectorAll('[data-qgoal]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          fGoal.value = btn.dataset.qgoal;
+          renderCatalog();
+        });
+      });
+
+      // Theme
+      applyTheme((function(){ try { return localStorage.getItem(STORAGE_KEYS.theme) || 'dark'; } catch(e) { return 'dark'; } })());
+      document.getElementById('btnLight').addEventListener('click', () => applyTheme('light'));
+      document.getElementById('btnDark').addEventListener('click', () => applyTheme('dark'));
+      document.getElementById('footerThemeBtn').addEventListener('click', () => {
+        applyTheme(document.body.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+      });
+
+      // Filters
+      ['fDistrict', 'fGoal', 'fBudget', 'fTime', 'fMode'].forEach(id => {
+        document.getElementById(id).addEventListener('change', () => { state.swipeIndex = 0; renderCatalog(); });
+      });
+      document.getElementById('resetFiltersBtn').addEventListener('click', () => {
+        ['fDistrict', 'fGoal', 'fBudget', 'fTime', 'fMode'].forEach(id => document.getElementById(id).value = 'all');
+        state.swipeIndex = 0;
+        renderCatalog();
+      });
+
+      // Views
+      document.querySelectorAll('.view-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.view-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          state.view = btn.dataset.view;
+          renderCatalog();
+        });
+      });
+
+      // Swipe actions
+      document.getElementById('swipeSkipBtn').addEventListener('click', () => {
+        state.swipeIndex = (state.swipeIndex + 1) % state.currentFiltered.length;
+        renderSwipeCard();
+      });
+      document.getElementById('swipeSaveBtn').addEventListener('click', () => {
+        const c = state.currentFiltered[state.swipeIndex];
+        if (c) toggleSave(c.id);
+      });
+      document.getElementById('swipeProfileBtn').addEventListener('click', () => {
+        const c = state.currentFiltered[state.swipeIndex];
+        if (c) openProfile(c.id);
+      });
+      document.getElementById('swipeContactBtn').addEventListener('click', () => {
+        const c = state.currentFiltered[state.swipeIndex];
+        if (c) openContact(c.id);
+      });
+
+      // Back to search
+      document.getElementById('backToSearchBtn').addEventListener('click', () => {
+        document.getElementById('profileView').classList.add('hidden');
+        document.getElementById('mainCatalogView').classList.remove('hidden');
+      });
+      document.getElementById('brandHome').addEventListener('click', () => {
+        document.getElementById('profileView').classList.add('hidden');
+        document.getElementById('mainCatalogView').classList.remove('hidden');
+      });
+
+      // Saved drawer
+      document.getElementById('savedCount').textContent = state.savedIds.length;
+      document.getElementById('openSavedBtn').addEventListener('click', () => {
+        const list = document.getElementById('savedList');
+        const saved = allCoaches().filter(c => state.savedIds.includes(c.id));
+        list.innerHTML = saved.length ? saved.map(c => `
+          <div class="saved-item">
+            <div class="saved-thumb"><img src="${c.photo}" alt="${c.name}"/></div>
+            <div style="flex:1;">
+              <div style="font-weight:700;">${c.name}</div>
+              <div style="font-size:12px;color:var(--text-muted);">${c.district} • ${c.price} zł</div>
+            </div>
+            <button type="button" class="btn btn-sm" onclick="openProfile(${c.id});document.getElementById('savedBackdrop').classList.add('hidden');">Profil</button>
+          </div>
+        `).join('') : '<p style="color:var(--text-muted);font-size:13px;">Nie masz jeszcze zapisanych trenerów.</p>';
+        document.getElementById('savedBackdrop').classList.remove('hidden');
+      });
+
+      // Close modals
+      document.querySelectorAll('[data-close]').forEach(btn => {
+        btn.addEventListener('click', () => document.getElementById(btn.dataset.close).classList.add('hidden'));
+      });
+
+      // Contact templates & submit
+      document.querySelectorAll('.tpl-btn').forEach(btn => {
+        btn.addEventListener('click', () => document.getElementById('cMsg').value = btn.dataset.msg);
+      });
+      document.getElementById('contactForm').addEventListener('submit', e => {
+        e.preventDefault();
+        document.getElementById('contactBackdrop').classList.add('hidden');
+        e.target.reset();
+        showToast('Wiadomość wysłana przez Find My Coach! (demo)');
+      });
+
+      // For coaches modal
+
+      document.querySelectorAll('.backdrop').forEach(bd => {
+        bd.addEventListener('click', (e) => {
+          if (e.target === bd) bd.classList.add('hidden');
+        });
+      });
+      document.getElementById('openCoachBtn').addEventListener('click', () => {
+        window.openCoachModal();
+      });
+      document.querySelectorAll('.plan-card').forEach(card => {
+        card.addEventListener('click', () => {
+          document.querySelectorAll('.plan-card').forEach(x => x.classList.remove('selected'));
+          card.classList.add('selected');
+          state.selectedPlan = { name: card.dataset.plan, price: Number(card.dataset.price) };
+          updatePlanTotals();
+        });
+      });
+      document.getElementById('boostCheck').addEventListener('change', e => {
+        state.boost = e.target.checked;
+        updatePlanTotals();
+      });
+      document.getElementById('newPhotoFile').addEventListener('change', e => {
+        const f = e.target.files[0];
+        if (!f) return;
+        const r = new FileReader();
+        r.onload = () => { state.uploadedCoachPhoto = r.result; };
+        r.readAsDataURL(f);
+      });
+      document.getElementById('toStep2Btn').addEventListener('click', () => {
+        if (!document.getElementById('newName').value.trim()) {
+          showToast('Wpisz imię i nazwisko trenera');
+          return;
+        }
+        document.getElementById('coachStep1').classList.add('hidden');
+        document.getElementById('coachStep2').classList.remove('hidden');
+      });
+      document.getElementById('backStep1Btn').addEventListener('click', () => {
+        document.getElementById('coachStep2').classList.add('hidden');
+        document.getElementById('coachStep1').classList.remove('hidden');
+      });
+      document.querySelectorAll('.pay-method').forEach(m => {
+        m.addEventListener('click', () => {
+          document.querySelectorAll('.pay-method').forEach(x => x.classList.remove('selected'));
+          m.classList.add('selected');
+          state.payMethod = m.dataset.pay;
+          document.getElementById('blikField').classList.toggle('hidden', state.payMethod !== 'BLIK');
+        });
+      });
+      document.getElementById('payConfirmBtn').addEventListener('click', () => {
+        const name = document.getElementById('newName').value.trim();
+        const gender = document.getElementById('newGender').value;
+        const district = document.getElementById('newDistrict').value;
+        const goal = document.getElementById('newGoal').value;
+        const price = Number(document.getElementById('newPrice').value) || 180;
+        const mode = document.getElementById('newMode').value;
+        const gym = document.getElementById('newGym').value.trim() || `Siłownia ${district}`;
+        const newCoach = {
+          id: Date.now(), name, gender, district, goal, price, time: 'Elastycznie', mode,
+          exp: 5, rating: 5.0, clients: 12, gym, plan: state.selectedPlan.name, boost: state.boost,
+          bio: `Nowy trener na platformie Find My Coach w dzielnicy ${district}. Specjalizacja: ${goal}.`,
+          photo: state.uploadedCoachPhoto || makeAvatarSvg(name, gender, 16),
+          reviews: [], gallery: []
+        };
+        state.customCoaches.unshift(newCoach);
+        safeSet(STORAGE_KEYS.customCoaches, state.customCoaches);
+        state.uploadedCoachPhoto = null;
+
+        document.getElementById('coachStep2').classList.add('hidden');
+        document.getElementById('coachStep3').classList.remove('hidden');
+        document.getElementById('step3Text').textContent = `Profil ${name} został opublikowany w planie ${state.selectedPlan.name} (metoda: ${state.payMethod}).`;
+        renderCatalog();
+      });
+      document.getElementById('finishCoachBtn').addEventListener('click', () => {
+        document.getElementById('coachBackdrop').classList.add('hidden');
+        renderCatalog();
+      });
+
+      function syncClientUI() {
+        const lbl = document.getElementById('clientBtnLabel');
+        const box = document.getElementById('clientLoggedInBox');
+        const nameEl = document.getElementById('clientSessionName');
+        const emailEl = document.getElementById('clientSessionEmail');
+        if (state.clientSession) {
+          lbl.textContent = state.clientSession.name.split(' ')[0];
+          box.classList.remove('hidden');
+          nameEl.textContent = `Zalogowano: ${state.clientSession.name}${state.clientSession.provider === 'google' ? ' • Google' : ' • E-mail'} (${state.clientSession.district || 'Warszawa'})`;
+          emailEl.textContent = state.clientSession.email;
+        } else {
+          lbl.textContent = 'Konto klienta';
+          box.classList.add('hidden');
+        }
+      }
+
+      function switchClientTab(tab) {
+        const isLogin = tab === 'login';
+        document.getElementById('tabClientLogin').classList.toggle('active', isLogin);
+        document.getElementById('tabClientRegister').classList.toggle('active', !isLogin);
+        document.getElementById('clientLoginForm').classList.toggle('hidden', !isLogin);
+        document.getElementById('clientRegisterForm').classList.toggle('hidden', isLogin);
+      }
+
+      function openClientAuth(tab) {
+        syncClientUI();
+        switchClientTab(tab === 'register' ? 'register' : 'login');
+        document.getElementById('clientBackdrop').classList.remove('hidden');
+      }
+
+      document.getElementById('openClientBtn').addEventListener('click', () => openClientAuth('login'));
+      document.getElementById('bannerLoginBtn').addEventListener('click', () => openClientAuth('login'));
+      document.getElementById('bannerRegisterBtn').addEventListener('click', () => openClientAuth('register'));
+      document.getElementById('goRegisterFromLogin').addEventListener('click', () => switchClientTab('register'));
+      document.getElementById('goLoginFromRegister').addEventListener('click', () => switchClientTab('login'));
+
+            document.getElementById('btnGoogleAuth').addEventListener('click', () => {
+        const googleUser = {
+          name: 'Konto Google',
+          email: 'uzytkownik@gmail.com',
+          district: document.getElementById('fDistrict').value !== 'all' ? document.getElementById('fDistrict').value : 'Wilanów',
+          provider: 'google'
+        };
+        state.clientSession = googleUser;
+        safeSet(STORAGE_KEYS.clientSession, state.clientSession);
+        syncClientUI();
+        document.getElementById('clientBackdrop').classList.add('hidden');
+        showToast('Zalogowano przez Google (tryb demo MVP)!');
+      });
+
+      document.getElementById('tabClientLogin').addEventListener('click', () => switchClientTab('login'));
+      document.getElementById('tabClientRegister').addEventListener('click', () => switchClientTab('register'));
+
+      document.getElementById('clientRegisterForm').addEventListener('submit', e => {
+        e.preventDefault();
+        const name = document.getElementById('crName').value.trim();
+        const email = document.getElementById('crEmail').value.trim().toLowerCase();
+        const district = document.getElementById('crDistrict').value;
+        const pass = document.getElementById('crPass').value;
+        const existing = state.clientUsers.find(u => u.email === email);
+        if (existing) {
+          showToast('Konto z tym e-mailem już istnieje — zaloguj się.');
+          switchClientTab('login');
+          document.getElementById('clEmail').value = email;
+          return;
+        }
+        const user = { name, email, district, pass };
+        state.clientUsers.push(user);
+        safeSet(STORAGE_KEYS.clientUsers, state.clientUsers);
+        state.clientSession = { name, email, district };
+        safeSet(STORAGE_KEYS.clientSession, state.clientSession);
+        if (district && DISTRICTS.includes(district)) {
+          document.getElementById('fDistrict').value = district;
+          renderCatalog();
+        }
+        syncClientUI();
+        document.getElementById('clientBackdrop').classList.add('hidden');
+        e.target.reset();
+        showToast(`Konto klienta utworzone! Witaj, ${name}.`);
+      });
+
+      document.getElementById('clientLoginForm').addEventListener('submit', e => {
+        e.preventDefault();
+        const email = document.getElementById('clEmail').value.trim().toLowerCase();
+        const pass = document.getElementById('clPass').value;
+        const found = state.clientUsers.find(u => u.email === email && u.pass === pass);
+        if (!found) {
+          showToast('Nieprawidłowy e-mail lub hasło (lub załóż konto).');
+          return;
+        }
+        state.clientSession = { name: found.name, email: found.email, district: found.district };
+        safeSet(STORAGE_KEYS.clientSession, state.clientSession);
+        syncClientUI();
+        document.getElementById('clientBackdrop').classList.add('hidden');
+        e.target.reset();
+        showToast(`Zalogowano jako ${found.name}`);
+      });
+
+      document.getElementById('clientLogoutBtn').addEventListener('click', () => {
+        state.clientSession = null;
+        safeSet(STORAGE_KEYS.clientSession, null);
+        syncClientUI();
+        showToast('Wylogowano z konta klienta');
+      });
+
+      document.getElementById('clientOpenSavedFromModal').addEventListener('click', () => {
+        document.getElementById('clientBackdrop').classList.add('hidden');
+        document.getElementById('openSavedBtn').click();
+      });
+
+      syncClientUI();
+      renderCatalog();
+    });
+  </script>
+</body>
+</html>
